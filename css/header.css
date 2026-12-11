@@ -1,0 +1,275 @@
+
+header {
+    background: transparent;
+    backdrop-filter: none;
+    padding: 15px 5%;
+    box-shadow: none;
+    width: 100%;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    z-index: 5;
+}
+
+.top-nav-glass {
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+    height: 65px;
+    margin: 0 auto;
+}
+
+.login-btn {
+    display: block;
+    width: 100%;
+    max-width: 100px;
+    height: 50px;
+    margin-top:2px;
+}
+
+
+/* SIDEBAR */
+.sidebar{
+    display: none;
+}
+.sidebar a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin: 16px;
+    font-weight: bold;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding-bottom: 7px;
+    transition: color 0.3s ease;
+}
+
+.sidebar a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.6s ease;
+}
+
+.sidebar a:hover {
+    color: var(--primary-color);
+}
+
+.sidebar a:hover::after {
+    width: 100%;
+}
+
+
+/* REGULAR NAVIGATION BAR */
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 25px;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: flex-end;
+    flex: 1 1 auto;
+}
+
+.hamburger {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+
+
+.logo {
+    flex:0 0 auto;
+    font-family:var(--logo-font);
+    font-size: 30px;
+    font-weight: normal;
+    color: var(--text-color);
+    text-decoration: none;
+
+    /* gradient */
+    background:chartreuse;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color : transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin: 16px 14px 16px 13px;
+    font-weight: normal;
+    font-size: 20px;
+    position: relative;
+    /* transition: color 0.3s ease; */
+    font:110% 'Plus Jakarta Sans', sans-serif;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    /* background-color: var(--primary-color);
+    transition: width 0.3s ease; */
+}
+
+/* .nav-links a:hover {
+    color: var(--primary-color);
+} */
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+
+/* ======================================================= */
+/* --- Hamburger Menu Button --- */
+/* ======================================================= */
+.hamburger {
+    display: none; /* Hidden by default on desktop */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 2rem;
+    height: 2rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+     /* Must be on top of other elements */
+}
+
+.hamburger span {
+    width: 2rem;
+    height: 0.25rem;
+    background: white;
+    border-radius: 10px;
+    transition: all 0.2s linear;
+    position: relative;
+    transform-origin: 1px;
+}
+
+
+
+
+@media (max-width: 768px) {
+
+
+    .nav-links{
+        display:none;
+    }
+
+    /* Show the hamburger button on mobile */
+    .hamburger {
+        display: flex;
+        z-index: 11;
+    }
+
+    /* Animate the hamburger to an "X" when the menu is open */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(0.75px) rotate(44deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-0.75px) rotate(-44deg);
+    }
+
+
+
+
+.sidebar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+        z-index: 11;
+    }
+
+    .sidebar {
+        display: block;
+        position: fixed;
+        top: 0;
+        right: 0;
+
+        width: 80%;
+        max-width: 280px;
+        height: 100dvh;
+
+        box-sizing: border-box;
+
+        transform: translateX(110%);
+        transition: transform 0.4s cubic-bezier(
+            0.84, 0.02, 0.13, 0.97
+        );
+
+        z-index: 10;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .sidebar-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 75px 15px 30px;
+        gap: 15px;
+    }
+
+    .sidebar a {
+        width: 85%;
+        box-sizing: border-box;
+        text-align: left;
+        font-size: 1.1rem;
+        margin: 0;
+        padding: 10px 14px;
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        backdrop-filter: blur(6px);
+        background: rgba(0,0,0,0.448);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 4;
+    }
+
+    .overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+}

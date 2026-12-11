@@ -1,0 +1,147 @@
+
+
+/* INTRO */
+.hero {
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 20px 40px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px black;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    text-shadow: 0 1px 6px black;
+}
+
+
+/* CATEGORY BOXES */
+.chs-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.chs {
+    background : linear-gradient(        180deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.04) 100%);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    flex: 1;
+    padding: 50px 20px;
+    min-width: 200px;
+    border-radius: 10px;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chs:hover, .chs:focus {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.chs::before {
+    content: "";
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.3s ease-in-out;
+    z-index: -1;
+}
+
+.chs:hover::before, .chs:focus::before {
+    opacity: 1;
+}
+
+.jets::before {
+    background-image: url(https://www.airpartner.com/media/cflfv5jd/cessna-citation-mustang-exterior-1540x960.jpg);
+}
+
+.pro::before {
+    background-image: url(https://nationalinterest.org/wp-content/uploads/2024/01/Ju-87-Stuka.jpg);
+}
+
+.heli::before {
+    background-image: url(https://robbreport.com/wp-content/uploads/2025/01/2.-Bell525_01.jpg?w=1024);
+}
+
+
+/* BUTTON */
+.hero .btn {
+    margin: 54px auto 30px;
+    /* padding: 12px 30px; */
+    max-width: 200px;
+    width: 100%;
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    border-radius: 50px;
+    font: 120% "Plus Jakarta Sans", sans-serif;
+    font-weight: normal;
+    text-shadow: 2 3px 3px rgb(0, 0, 0);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ======================================================= */
+/* --- RESPONSIVE DESIGN FOR MOBILE --- */
+/* ======================================================= */
+@media (max-width: 768px) {
+
+    /* Adjust Hero section text for mobile */
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .hero p {
+        font-size: 1rem;
+    }
+
+    /* Stack the category boxes vertically on mobile */
+    .chs-container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 0 10px;
+    }
+    
+    .chs {
+        padding: 40px 20px;
+    }
+
+}

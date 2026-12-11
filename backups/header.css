@@ -1,0 +1,255 @@
+
+header {
+    /* background :var(--header-bg); */
+    /* backdrop-filter: blur(5px); */
+    /* padding: 15px 5%; */
+    /* box-shadow: var(--subtle-shadow); */
+    width:100dvw;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    z-index: 5; /* Ensures header is above other content */
+}
+
+
+/* SIDEBAR */
+.sidebar{
+    display: none;
+}
+.sidebar a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin: 16px;
+    font-weight: bold;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding-bottom: 7px;
+    transition: color 0.3s ease;
+}
+
+.sidebar a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.6s ease;
+}
+
+.sidebar a:hover {
+    color: var(--primary-color);
+}
+
+.sidebar a:hover::after {
+    width: 100%;
+}
+
+
+/* REGULAR NAVIGATION BAR */
+nav {
+    display:flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.hamburger{
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+.nav-links {
+    display : flex;
+    justify-content: right;
+    flex: 1 1 auto;
+}
+
+.logo {
+    flex:0 0 auto;
+    font-family:var(--logo-font);
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--text-color);
+
+    /* gradient */
+    background:chartreuse;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color : transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin: 16px;
+    font-weight: bold;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding-bottom: 7px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+
+/* ======================================================= */
+/* --- Hamburger Menu Button --- */
+/* ======================================================= */
+.hamburger {
+    display: none; /* Hidden by default on desktop */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 2rem;
+    height: 2rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+     /* Must be on top of other elements */
+}
+
+.hamburger span {
+    width: 2rem;
+    height: 0.25rem;
+    background: white;
+    border-radius: 10px;
+    transition: all 0.2s linear;
+    position: relative;
+    transform-origin: 1px;
+}
+
+
+
+
+@media (max-width: 768px) {
+
+
+    .nav-links{
+        display:none;
+    }
+
+    /* Show the hamburger button on mobile */
+    .hamburger {
+        display: flex;
+        z-index: 11;
+    }
+
+    /* Animate the hamburger to an "X" when the menu is open */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(0.75px) rotate(44deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-0.75px) rotate(-44deg);
+    }
+
+
+
+    nav {
+        flex-direction: row;
+        align-items: center;
+        gap: 15px;
+        
+    }
+
+    /* Hidden sidebar */
+  .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 60%;
+        max-width: 195px;
+        background: linear-gradient(270deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.04) 100%);
+        transform: translateX(100%); /* keeps the bar the fuck out of view */
+        transition: transform 0.4s cubic-bezier(0.84, 0.02, 0.13, 0.97);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top:3rem;
+        padding-bottom: 14rem;
+        align-items: center;
+        z-index: 10;;
+        
+        
+    }
+
+    /* javascript*/
+    .sidebar.active {
+        transform: translateX(0%); /* this shi slides the menu into view */
+        align-items: center;
+    }
+    
+    .sidebar {
+        width: 100%;
+        text-align: center;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar a {
+        font-family: inherit;
+        border-radius: 5px;
+        font-size: 1.2rem;
+        width: 70%;
+        text-align: left;
+        margin:9px;
+        padding: 5px 14px;     
+        text-decoration: none;
+    }
+
+
+    .sidebar a:hover {
+    background-color: #48632dc0;
+    }
+
+
+    .overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; 
+        height: 100%;
+        backdrop-filter: blur(6px);
+        background: rgba(0, 0, 0, 0.448);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 4; /* Below the header but above other content */
+    
+}
+    .overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+}
